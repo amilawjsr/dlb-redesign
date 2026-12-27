@@ -13,7 +13,7 @@ const balls = (x) => `<span class="balls">${[x.sign && ['sign', x.sign], x.lette
 /* language */
 const lang = () => root.lang, word = (k, en) => WORDS[lang()]?.[k] || en, gname = (g) => g[lang()] || g.name;
 function translate(l) {
-  root.lang = l; save('lang', l);
+  root.lang = l; save('dlbLang', l);
   for (const e of $$('[data-t]')) { e.dataset.en ??= e.textContent; e.textContent = word(e.dataset.t, e.dataset.en); }
   for (const e of $$('[data-g]')) e.textContent = gname(game(e.dataset.g));
   for (const b of $$('[data-lang]')) b.setAttribute('aria-pressed', b.dataset.lang === l);
@@ -22,7 +22,7 @@ for (const b of $$('[data-lang]')) b.onclick = () => translate(b.dataset.lang);
 
 /* header */
 $('.menu').onclick = (e) => e.currentTarget.setAttribute('aria-expanded', $('#nav').classList.toggle('open'));
-$('#theme').onclick = () => { const dark = (root.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')) === 'dark'; root.dataset.theme = dark ? 'light' : 'dark'; save('theme', root.dataset.theme); };
+$('#theme').onclick = () => { const dark = (root.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')) === 'dark'; root.dataset.theme = dark ? 'light' : 'dark'; save('dlbTheme', root.dataset.theme); };
 
 /* time in Sri Lanka, whatever the visitor's own zone */
 const LK = 5.5 * 36e5, day = 864e5, lkNow = () => Date.now() + LK;

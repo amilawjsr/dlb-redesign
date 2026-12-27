@@ -41,7 +41,7 @@ function page(path, title, desc, body, { theme = '' } = {}) {
 <meta name="theme-color" content="#5c0a14"><link rel="icon" href="{r}favicon.svg">
 <link rel="preload" href="{r}fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{r}site.css">
-<script>try{const s=localStorage;s.theme&&(document.documentElement.dataset.theme=s.theme);s.lang&&(document.documentElement.lang=s.lang)}catch{}</script>
+<script>try{const s=localStorage;s.dlbTheme&&(document.documentElement.dataset.theme=s.dlbTheme);s.dlbLang&&(document.documentElement.lang=s.dlbLang)}catch{}</script>
 </head>
 <body class="${theme}">
 <a class="skip" href="#main">Skip to content</a>
