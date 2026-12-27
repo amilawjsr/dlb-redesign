@@ -21,7 +21,7 @@ Words and prize tables are in `data/content.mjs`, draws and jackpots in `data/dr
 | "Check your winnings" looks up a draw, and you compare the numbers yourself | Type your numbers, see the prize |
 | Seven ticket colours per lottery are buried in a sentence | The ticket colour is the colour system of the whole site |
 | 44 of 56 images on the home page have no text alternative | Text is real text, with labels for screen readers |
-| About 3.6 MB on the home page | About 0.3 MB |
+| About 3.6 MB on the home page | About 0.4 MB, 3D included |
 | Two different President's Fund totals: Rs. 2,132 million (About) and Rs. 40,598 million (Contributions) | One figure, the Contributions page's. DLB should confirm it |
 
 ## Before any official use
