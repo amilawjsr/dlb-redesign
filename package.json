@@ -1,0 +1,1 @@
+{"name":"dlb-redesign","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node scripts/test.mjs","3d":"esbuild 3d/drum.js --bundle --minify --format=esm --outfile=src/drum3d.js"},"devDependencies":{"esbuild":"^0.24.0","three":"^0.170.0"}}

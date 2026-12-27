@@ -6,7 +6,9 @@ A redesign concept for the Development Lotteries Board website, dlb.lk. It is no
     node scripts/test.mjs   # prize matching and data checks
     npx serve dist
 
-No dependencies. Words and prize tables are in `data/content.mjs`, draws and jackpots in `data/draws.json`, layout in `build.mjs`, look and behaviour in `src/`.
+The site itself needs no install. Only the 3D draw machine does: after changing `3d/drum.js`, run `npm install && npm run 3d` to rebuild `src/drum3d.js`.
+
+Words and prize tables are in `data/content.mjs`, draws and jackpots in `data/draws.json`, layout in `build.mjs`, look and behaviour in `src/`.
 
 ## What was wrong with dlb.lk (read 27 December 2026)
 
@@ -28,4 +30,9 @@ No dependencies. Words and prize tables are in `data/content.mjs`, draws and jac
 - The Sinhala and Tamil interface words need a native speaker's review. Longer text is still in English.
 - DLB should confirm the prize tables, claim steps and figures, and supply its logo as a vector file.
 
-Fonts: Anek Latin, Anek Tamil and Noto Sans Sinhala, SIL Open Font License.
+## Where the charts come from
+
+- Rs. 40 coins, ten years and by lottery: DLB Annual Report 2025 (segment report p. 78, income statement p. 68, ten year summary p. 89). The five coin groups are this project's grouping. They add up exactly to 2025 ticket sales, and `scripts/test.mjs` checks it.
+- District map: distributors counted from dlb.lk/our_agents on 27 December 2026. Outlines by @svg-maps/sri-lanka, CC BY 4.0.
+
+three.js, MIT License (`src/THREE-LICENSE.txt`). Fonts: Anek Latin, Anek Tamil and Noto Sans Sinhala, SIL Open Font License.

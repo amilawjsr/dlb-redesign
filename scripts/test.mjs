@@ -16,4 +16,11 @@ assert.equal(sds('453441'), 500); assert.equal(sds('999994'), 40); assert.equal(
 assert.equal(pay('jaya-sampatha', 595, { letter: 'C', nums: [...'9354'] }), 4000); assert.equal(pay('jaya-sampatha', 595, { letter: 'A', nums: [...'4351'] }), 0);
 assert.equal(pay('waasi', 87, { letter: 'I', nums: ['11', '2'], special: '11' }), 1000); assert.equal(pay('sasiri', 1217, { nums: ['27', '9', '1'] }), 400);
 draws['jaya-sampatha'].forEach((d, i) => { const s = draws['supiri-dhana-sampatha'][i]; assert.equal(d.nums.join(''), s.nums.slice(2).join('')); assert.equal(d.letter, s.letter); });
+{ // the published accounts, the map and every coin have to add up
+  const { default: a } = await import('node:assert'); const fs = await import('node:fs'); const c = await import('../data/content.mjs');
+  a.ok(Math.abs(c.RUPEES.reduce((t, r) => t + r[2], 0) - c.SALES_2025) < .01, 'rupees add up to sales'); a.equal(c.RUPEES.reduce((t, r) => t + r[3], 0), 40);
+  for (const r of c.RUPEES) a.equal(Math.round(r[2] / c.SALES_2025 * 40), r[3], r[0]);
+  a.ok(Math.abs(c.BY_LOTTERY.reduce((t, r) => t + r[1], 0) - c.FUND_YEARS.at(-1)[1]) < 1, 'lotteries add up to the Fund');
+  const d = JSON.parse(fs.readFileSync('data/districts.json')).districts; a.equal(d.length, 25); a.equal(d.reduce((t, x) => t + x.count, 0), 84);
+}
 console.log('All checks pass');

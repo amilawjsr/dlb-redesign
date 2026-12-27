@@ -164,3 +164,31 @@ export const WORDS = {
     special: 'சூப்பர் எண்', sign: 'ராசி', checkBtn: 'சரிபார்க்க', all: 'அனைத்தும்', prizes: 'பரிசுகள்', moneyTitle: 'வென்றாலும் இல்லாவிட்டாலும், உங்கள் சீட்டு ஒருவருக்கு உதவுகிறது.', newsTitle: 'செய்திகள்',
   },
 };
+
+// DLB Annual Report 2025: segment report (p. 78), income statement (p. 68), ten year summary (p. 89). Rs. million.
+const S25 = { sales: 42793.95332, vat: 2037.984803, prizes: 21753.390928, reserve: 102.679799, writtenBack: 790.0928, dealers: 8023.852973, distributors: 533.331522,
+  fund: 7361.150088, tax: 126.208041, tickets: 893.704069, draws: 933.159006, distribution: 9762.346892, admin: 853.719979, finance: .645377, other: 240.942862 };
+const sellers = S25.dealers + S25.distributors;
+// [name, what it covers, Rs. million, coins out of 40]
+export const RUPEES = [
+  ['Prizes', 'Paid to winners', S25.prizes + S25.reserve - S25.writtenBack, 20],
+  ['Ticket sellers', 'Commission for agents and distributors', sellers, 8],
+  ['President’s Fund', 'All of DLB’s profit', S25.fund, 7],
+  ['Running costs', 'Printing, draws, promotion and staff', S25.tickets + S25.draws + S25.distribution - sellers + S25.admin + S25.finance - S25.other, 3],
+  ['Taxes', 'VAT and income tax', S25.vat + S25.tax, 2],
+];
+export const SALES_2025 = S25.sales;
+// [year, revenue, prize payout]
+export const TEN_YEARS = [[2016, 14759.875, 7755.659], [2017, 13981.5, 7263.437], [2018, 15854.856, 8296.413], [2019, 17065.414, 8903.494], [2020, 15033.029, 7702.515], [2021, 15364.398, 7865.64], [2022, 19071.457, 9884.079], [2023, 25442.132, 13450.964], [2024, 28880.477, 15701.452], [2025, 40755.969, 21856.071]];
+export const FUND_YEARS = [[2022, 3211], [2023, 3623], [2024, 4086], [2025, 7361]];
+// [lottery, profit for the Fund, sales]
+export const BY_LOTTERY = [['Kapruka', 2213.738, 11319.719], ['Lagna Wasana', 1678.514, 9492.029], ['Ada Kotipathi', 1056.352, 5513.145], ['Shanida', 795.458, 4749.701], ['Super Ball', 712.159, 4145.528], ['Supiri Dhana Sampatha', 309.544, 2501.931], ['Sasiri', 254.43, 1700.046], ['Jaya Sampatha', 195.758, 2415.802], ['Jayoda', 82.305, 545.023], ['Instant tickets', 62.892, 411.029]];
+
+export const FAQ = [
+  ['When are the draws?', 'Every night. The DLB Lottery Show is on Rupavahini at 9.00 pm in Sinhala and on Channel Eye (Nethra TV) at 9.30 pm in Tamil. The full Waasi draw is on the DLB Lottery Show YouTube channel.'],
+  ['Why does my ticket have a colour?', 'Each lottery prints a different colour for each night of the week, so you can tell at a glance which draw it is for. The Lotteries page shows the whole week.'],
+  ['Where can I buy a ticket?', 'From sales agents across the island, or in the DLB Sweep app with a card or bank account.'],
+  ['Can I check a ticket without typing?', 'Yes. The DLB Sweep app scans the QR code on a printed ticket and shows what it won.'],
+  ['How far back can I look up results?', 'This concept holds 2 to 26 December 2026. The Sweep app shows the past six months, and dlb.lk holds the longer archive.'],
+  ['Is the Sweep app safe?', 'Install it only from Google Play or the App Store. DLB asks you not to install it from any other website.'],
+];
