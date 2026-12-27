@@ -1,11 +1,13 @@
 // Everything the site says about DLB lives here. Source for each block is noted.
 // Weekday ticket colours, prize tables and names: dlb.lk/lottery/{en,si,ta}, read 27 Dec 2026.
 
+import { TICKET_HEX, TICKET_NAME } from './look.mjs';
+
 export const HEX = {
   red: '#d3202c', blue: '#1f5fc4', lightblue: '#3fb2e3', darkblue: '#1b3a8f', purple: '#7b3fa8', pink: '#e2559a',
   yellow: '#f2c230', green: '#2f9a4c', orange: '#ec7d22', brown: '#8a5634', lightbrown: '#b98554', black: '#2a2527',
 };
-export const COLOR_NAME = { lightblue: 'light blue', darkblue: 'dark blue', lightbrown: 'light brown' };
+export const COLOR_NAME = { lightblue: 'light blue', darkblue: 'dark blue', lightbrown: 'light brown', lightgreen: 'light green', bluegreen: 'blue green', redorange: 'red orange', darkred: 'dark red' };
 
 // tier: [label, prize, rule]. rule n = numbers matched, l = letter, s = super number, z = zodiac sign,
 // first/last = digits in order from the front/back, all = every digit in order, any = every digit in any order.
@@ -101,6 +103,7 @@ export const GAMES = [
     tiers: [['3 numbers', 2e5, { n: 3 }], ['2 numbers', 400, { n: 2 }], ['1 number', 40, { n: 1 }]],
   },
 ];
+for (const g of GAMES) { g.days = TICKET_NAME[g.id] || g.days; g.hex = TICKET_HEX[g.id] || g.days.map((c) => HEX[c]); }
 
 export const SIGNS = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
 
