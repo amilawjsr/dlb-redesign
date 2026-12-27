@@ -22,7 +22,7 @@ Words and prize tables are in `data/content.mjs`, draws and jackpots in `data/dr
 | Seven ticket colours per lottery are buried in a sentence, and some disagree with the pictures (Shanida on Tuesday, Super Ball on Sunday) | Colours sampled from the printed tickets, shown on every card, calendar day and week chart |
 | Super Cash and Lucky Chance numbers appear only inside pictures | Shown as text beside the draw |
 | 44 of 56 images on the home page have no text alternative | Text is real text, with labels for screen readers |
-| About 3.6 MB on the home page | About 1.3 MB to open, with the 3D stage and all nine real tickets. Photos load as you scroll |
+| About 3.6 MB on the home page | About 1.8 MB to open, with the 3D stage and all nine real tickets. Photos load as you scroll |
 | Two different President's Fund totals: Rs. 2,132 million (About) and Rs. 40,598 million (Contributions) | One figure, the Contributions page's. DLB should confirm it |
 
 ## Before any official use
