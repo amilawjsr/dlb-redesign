@@ -2,6 +2,8 @@
 
 A redesign concept for the Development Lotteries Board website, dlb.lk. It is not the official site: every page says so, and search engines are asked not to index it.
 
+Live: https://amilawjsr.github.io/dlb/. It is published from `sites/dlb/` in [amilawjsr.github.io](https://github.com/amilawjsr/amilawjsr.github.io): build here, then copy `dist/` there.
+
     node build.mjs          # writes 17 pages to dist/
     node scripts/test.mjs   # prize matching and data checks
     npx serve dist
